@@ -3,11 +3,9 @@ const service = document.querySelector('#hizmet');
 const message = document.querySelector('#mesaj');
 const status = document.querySelector('#durum');
 
-for (const link of document.querySelectorAll('[data-service]')) {
-  link.addEventListener('click', () => {
-    service.value = link.dataset.service;
-    service.focus({ preventScroll: true });
-  });
+const requestedService = new URLSearchParams(window.location.search).get('hizmet');
+if (requestedService && Array.from(service.options).some((option) => option.value === requestedService)) {
+  service.value = requestedService;
 }
 
 form.addEventListener('submit', (event) => {
@@ -21,7 +19,7 @@ form.addEventListener('submit', (event) => {
   }
   message.value = [
     'Merhaba Mehmet, evimdeki bir iş için görüşmek istiyorum.',
-    'Hizmet: ' + service.value,
+    'Hizmet: ' + service.selectedOptions[0].textContent,
     district && 'İlçe: ' + district,
     'İşin detayı: ' + details
   ].filter(Boolean).join('\n');
