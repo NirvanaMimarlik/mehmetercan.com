@@ -79,6 +79,11 @@ footer a:focus-visible { outline-color: var(--accent); }
   .brand { font-size: 1rem; }
   .hero, .about, .contact { grid-template-columns: 1fr; padding-block: 36px 42px; }
   .hero-portrait { justify-self: start; width: min(100%, 280px); }
+  .hero-portrait img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center top;
+  }
   .process ol { grid-template-columns: 1fr; gap: 10px; }
   .card { padding: 14px; }
 }
