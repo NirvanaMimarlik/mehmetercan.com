@@ -1,40 +1,35 @@
 const form = document.querySelector('#is-talebi');
 const service = document.querySelector('#hizmet');
-const message = document.querySelector('#mesaj');
-const status = document.querySelector('#durum');
+const whatsappLink = document.querySelector('.contact-actions [data-contact="whatsapp"]');
+const submit = form.querySelector('button[type="submit"]');
 
 const requestedService = new URLSearchParams(window.location.search).get('hizmet');
 if (requestedService && Array.from(service.options).some((option) => option.value === requestedService)) {
   service.value = requestedService;
 }
 
+const textFields = [form.elements.ad, form.elements.ilce, form.elements.detay];
+for (const field of textFields) {
+  field.addEventListener('input', () => field.setCustomValidity(''));
+}
+
 form.addEventListener('submit', (event) => {
   event.preventDefault();
-  const district = form.elements.ilce.value.trim();
-  const details = form.elements.detay.value.trim();
-  if (!details) {
-    form.elements.detay.focus();
-    status.textContent = 'Yapılacak işi birkaç kelimeyle anlat.';
-    return;
+  for (const field of textFields) {
+    field.setCustomValidity(field.value.trim() ? '' : 'Lütfen bu alanı doldurun.');
   }
-  message.value = [
-    'Merhaba Mehmet, evimdeki bir iş için görüşmek istiyorum.',
+  if (!form.reportValidity()) return;
+
+  const message = [
+    'Merhaba Mehmet, bir iş hakkında görüşmek istiyorum.',
+    'Ad soyad: ' + form.elements.ad.value.trim(),
+    'İlçe / mahalle: ' + form.elements.ilce.value.trim(),
     'Hizmet: ' + service.selectedOptions[0].textContent,
-    district && 'İlçe: ' + district,
-    'İşin detayı: ' + details
-  ].filter(Boolean).join('\n');
-  document.querySelector('#mesaj-alani').hidden = false;
-  message.focus();
-  status.textContent = 'Mesaj hazır.';
+    'Proje veya iş açıklaması: ' + form.elements.detay.value.trim()
+  ].join('\n');
+  const chat = new URL(whatsappLink.href);
+  chat.searchParams.set('text', message);
+  window.location.assign(chat.href);
 });
 
-document.querySelector('#kopyala').addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(message.value);
-    status.textContent = 'Mesaj kopyalandı.';
-  } catch {
-    message.focus();
-    message.select();
-    status.textContent = 'Mesaj seçildi. Cihazının kopyalama komutunu kullanabilirsin.';
-  }
-});
+submit.disabled = false;

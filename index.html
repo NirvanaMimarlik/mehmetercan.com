@@ -160,10 +160,19 @@
     <section class="contact wrap" id="iletisim" aria-labelledby="iletisim-baslik">
       <div>
         <h2 id="iletisim-baslik">Evde aklında hangi iş var?</h2>
-        <p>İhtiyacını birkaç cümlede toparlayabilirsin. Bu önizlemede hazırladığın mesajı cihazına kopyalayabilirsin.</p>
+        <p>Telefonla ulaşın veya işinizin detaylarını WhatsApp üzerinden paylaşın.</p>
+        <p class="contact-phone"><a href="tel:+905414010715" data-contact="number">0541 401 07 15</a></p>
+        <div class="contact-actions">
+          <a class="button compact" href="https://wa.me/905414010715" data-contact="whatsapp">WhatsApp’tan yazın</a>
+          <a class="button compact" href="tel:+905414010715" data-contact="tel">Hemen arayın</a>
+        </div>
       </div>
       <form id="is-talebi">
-        <label for="hizmet">Yapılacak iş</label>
+        <label for="ad">Ad soyad</label>
+        <input id="ad" name="ad" autocomplete="name" maxlength="100" required>
+        <label for="ilce">İlçe / mahalle</label>
+        <input id="ilce" name="ilce" maxlength="120" required>
+        <label for="hizmet">Hizmet kategorisi</label>
         <select id="hizmet" name="hizmet" required>
           <option value="">Hizmet seç</option>
           <optgroup label="Tasarım ve Kapsamlı Tadilat">
@@ -187,21 +196,26 @@
           </optgroup>
           <option>Diğer</option>
         </select>
-        <label for="ilce">İlçe <span>(isteğe bağlı)</span></label>
-        <input id="ilce" name="ilce" maxlength="80">
-        <label for="detay">Kısaca anlat</label>
+        <label for="detay">Proje veya iş açıklaması</label>
         <textarea id="detay" name="detay" rows="4" maxlength="1000" required></textarea>
-        <button class="button" type="submit">Mesajı hazırla</button>
-        <div id="mesaj-alani" hidden>
-          <label for="mesaj">Hazırlanan mesaj</label>
-          <textarea id="mesaj" rows="5" readonly></textarea>
-          <button type="button" id="kopyala" class="text-link">Mesajı kopyala</button>
-        </div>
-        <p id="durum" role="status"></p>
-        <noscript><p>Mesajı hazırlamak için JavaScript’i etkinleştir.</p></noscript>
+        <p id="whatsapp-bilgi">Mesaj WhatsApp’ta hazır açılır. Göndermeden önce kontrol edebilirsiniz.</p>
+        <button class="button" type="submit" aria-describedby="whatsapp-bilgi" disabled>WhatsApp üzerinden gönder</button>
+        <noscript><p>Formu kullanmak için JavaScript’i etkinleştirin veya yukarıdaki WhatsApp bağlantısına dokunun.</p></noscript>
       </form>
     </section>
   </main>
-  <footer><div class="wrap footer-inner"><a class="brand" href="./">Mehmet Ercan</a><a href="#icerik">Yukarı çık ↑</a></div></footer>
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="brand" href="./">Mehmet Ercan</a>
+      <div class="footer-contact">
+        <a href="tel:+905414010715" data-contact="number">0541 401 07 15</a>
+        <a href="https://wa.me/905414010715" data-contact="whatsapp">WhatsApp</a>
+      </div>
+      <a href="#icerik">Yukarı çık ↑</a>
+    </div>
+  </footer>
+  <div class="whatsapp-dock">
+    <a class="button compact" href="https://wa.me/905414010715" data-contact="whatsapp" aria-label="WhatsApp’tan yazın">WhatsApp <span aria-hidden="true">↗</span></a>
+  </div>
 </body>
 </html>
