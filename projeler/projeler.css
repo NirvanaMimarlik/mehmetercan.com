@@ -16,7 +16,6 @@
 .projects-page p, .projects-home p { color: var(--muted); }
 .projects-page > p, .projects-page section > p { max-width: 65ch; }
 .projects-home .button, .projects-page > .button { margin-top: 22px; }
-.projects-empty { margin-top: 16px; }
 .projects-filter { max-width: 340px; margin-top: 24px; }
 .projects-grid, .project-photos {
   display: grid;

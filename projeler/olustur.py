@@ -140,13 +140,13 @@ def generate():
         details[slug] = detail(home, project)
 
     featured = '\n'.join(card(project, '', 3) for project in projects[:3])
-    showcase_content = (f'<div class="projects-grid">{featured}</div>' if featured else
-                        '<p class="projects-empty">Yayımlanmış proje bulunmuyor.</p>')
-    showcase = f'''{START}
+    showcase = f'{START}\n    {END}'
+    if featured:
+        showcase = f'''{START}
     <section class="projects-home" id="projeler" aria-labelledby="projeler-baslik">
       <div class="wrap">
         <h2 id="projeler-baslik">Tamamlanan Projeler</h2>
-        {showcase_content}
+        <div class="projects-grid">{featured}</div>
         <a class="button compact" href="projeler/">Tüm projeleri incele</a>
       </div>
     </section>
